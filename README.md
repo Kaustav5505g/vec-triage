@@ -1,3 +1,6 @@
+<div align="center">
+  <img src="assets/banner.svg" alt="vec-triage banner" width="100%" />
+</div>
 # vec-triage
 
 Lightweight ML + NLP pipeline for triaging text records such as support tickets or incident reports. v1 cleans text, builds TF-IDF features, and trains a linear baseline classifier.
