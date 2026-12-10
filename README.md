@@ -1,8 +1,12 @@
 <div align="center">
   <a href="https://github.com/Kaustav5505g/vec-triage">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=28&duration=3000&pause=1000&color=58A6FF&center=true&vCenter=true&width=650&lines=vec-triage;NLP+Ticket+Triage+%26+Semantic+Search" alt="vec-triage" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=30&duration=2800&pause=900&color=58A6FF&center=true&vCenter=true&width=700&lines=VEC-TRIAGE;Intelligent+NLP+Ticket+Triage" alt="VEC-Triage" />
   </a>
 </div>
+
+<p align="center">
+  <strong>Turn unstructured support data into clear, actionable insights.</strong>
+</p>
 
 Lightweight ML + NLP pipeline for triaging text records such as support tickets or incident reports. v1 cleans text, builds TF-IDF features, and trains a linear baseline classifier.
 
