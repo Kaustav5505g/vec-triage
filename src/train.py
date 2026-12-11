@@ -82,6 +82,8 @@ def train_baseline(
     test_size: float = 0.2,
     random_state: int = 42,
     max_features: int = 20_000,
+    ngram_range: tuple[int, int] = (1, 2),
+    binary: bool = False,
 ) -> dict[str, Any]:
     """Train a TF-IDF + linear-model baseline and return an artifact dict."""
     if len(frame) < 4:
@@ -92,17 +94,28 @@ def train_baseline(
     texts = preprocess_series(frame[text_column])
     labels = frame[label_column].astype(str)
 
+    n_test = max(1, min(len(frame) - 1, round(len(frame) * test_size)))
     class_counts = labels.value_counts()
-    stratify = labels if labels.nunique() > 1 and class_counts.min() >= 2 else None
+    can_stratify = (
+        labels.nunique() > 1
+        and class_counts.min() >= 2
+        and n_test >= labels.nunique()
+    )
+    stratify = labels if can_stratify else None
+
     train_texts, test_texts, train_labels, test_labels = train_test_split(
         texts,
         labels,
-        test_size=test_size,
+        test_size=n_test,
         random_state=random_state,
         stratify=stratify,
     )
 
-    vectorizer = build_tfidf_vectorizer(max_features=max_features)
+    vectorizer = build_tfidf_vectorizer(
+        max_features=max_features,
+        ngram_range=ngram_range,
+        binary=binary,
+    )
     train_matrix = vectorizer.fit_transform(train_texts)
     test_matrix = vectorizer.transform(test_texts)
 
@@ -131,3 +144,11 @@ def save_artifact(artifact: dict[str, Any], path: str | Path) -> Path:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(artifact, output_path)
     return output_path
+
+
+def load_artifact(path: str | Path) -> dict[str, Any]:
+    """Load a persisted training artifact from disk."""
+    artifact_path = Path(path)
+    if not artifact_path.exists():
+        raise FileNotFoundError(f"Artifact not found: {artifact_path}")
+    return joblib.load(artifact_path)
