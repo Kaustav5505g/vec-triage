@@ -14,6 +14,7 @@ def build_tfidf_vectorizer(
     min_df: int = 1,
     max_df: float = 0.95,
     sublinear_tf: bool = True,
+    binary: bool = False,
 ) -> TfidfVectorizer:
     """Create the TF-IDF vectorizer used by the v1 baseline.
 
@@ -29,6 +30,7 @@ def build_tfidf_vectorizer(
         min_df=min_df,
         max_df=max_df,
         sublinear_tf=sublinear_tf,
+        binary=binary,
     )
 
 
