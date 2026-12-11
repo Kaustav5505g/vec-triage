@@ -1,20 +1,20 @@
 <div align="center">
-  <a href="https://github.com/Kaustav5505g/vec-triage">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=30&duration=2800&pause=900&color=58A6FF&center=true&vCenter=true&width=700&lines=VEC-TRIAGE;Intelligent+NLP+Ticket+Triage" alt="VEC-Triage" />
-  </a>
+  <h1>vec-triage <sup>v1.0.0</sup></h1>
+  <p><strong>Lightweight NLP ticket triage baseline</strong></p>
+  <p>Raw text → Preprocessing → TF-IDF → Linear classifier → Predicted label</p>
 </div>
 
 <p align="center">
   <strong>Turn unstructured support data into clear, actionable insights.</strong>
 </p>
 
-Lightweight ML + NLP pipeline for triaging text records such as support tickets or incident reports. v1 cleans text, builds TF-IDF features, and trains a linear baseline classifier.
+Lightweight ML + NLP pipeline for triaging text records such as support tickets or incident reports.
 
-This scaffold intentionally avoids heavy infrastructure. It uses a standard Python virtual environment and `requirements.txt`; there is no web API, CLI, Docker, or vector database in v1.
+> **Design note:** v1.0.0 is a lean lexical baseline. It uses text preprocessing, TF-IDF features, and a linear classifier; there is no web API, CLI, Docker, or vector DB yet. Setup uses a standard Python virtual environment and `requirements.txt`.
 
 ## Current status
 
-v1 scaffold. The modules are importable and tested without a dataset; add a labelled CSV/JSONL file to `data/raw/` to train a baseline.
+The v1.0.0 modules are importable and tested without a dataset. Add a labelled CSV/JSONL file to `data/raw/` to train a baseline.
 
 ## Project structure
 
@@ -32,7 +32,10 @@ vec-triage/
 │   ├── preprocessing.py  # normalization, tokenization, stopwords
 │   └── train.py          # dataset loading, split, fit, metrics
 ├── tests/
-│   └── test_preprocessing.py
+│   ├── test_preprocessing.py
+│   ├── test_features.py
+│   ├── test_train.py
+│   └── test_predict.py
 ├── AGENTS.md
 ├── README.md
 ├── pytest.ini
