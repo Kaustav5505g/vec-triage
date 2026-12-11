@@ -19,9 +19,29 @@ def load_artifact(path: str | Path) -> dict[str, Any]:
     return joblib.load(artifact_path)
 
 
-def predict(texts: str | Sequence[str], artifact: dict[str, Any]) -> list[str]:
+def _resolve_artifact(artifact_or_path: dict[str, Any] | str | Path) -> dict[str, Any]:
+    """Load an artifact if a path is passed and verify required keys exist."""
+    artifact = (
+        artifact_or_path
+        if isinstance(artifact_or_path, dict)
+        else load_artifact(artifact_or_path)
+    )
+    missing = {"vectorizer", "model"}.difference(artifact.keys())
+    if missing:
+        raise ValueError(f"Artifact is missing required key(s): {sorted(missing)}")
+    return artifact
+
+
+def predict(
+    texts: str | Sequence[str],
+    artifact_or_path: dict[str, Any] | str | Path,
+) -> list[str]:
     """Predict labels for one string or a sequence of strings."""
+    artifact = _resolve_artifact(artifact_or_path)
     values = [texts] if isinstance(texts, str) else list(texts)
+    if not values:
+        return []
+
     cleaned = [preprocess_text(str(text)) for text in values]
     matrix = artifact["vectorizer"].transform(cleaned)
     return artifact["model"].predict(matrix).tolist()
@@ -29,11 +49,12 @@ def predict(texts: str | Sequence[str], artifact: dict[str, Any]) -> list[str]:
 
 def predict_dataframe(
     frame: pd.DataFrame,
-    artifact: dict[str, Any],
+    artifact_or_path: dict[str, Any] | str | Path,
     *,
     text_column: str | None = None,
 ) -> pd.DataFrame:
     """Return a copy of ``frame`` with a ``prediction`` column."""
+    artifact = _resolve_artifact(artifact_or_path)
     column = text_column or artifact.get("text_column", "text")
     if column not in frame.columns:
         raise ValueError(f"DataFrame is missing text column {column!r}")
